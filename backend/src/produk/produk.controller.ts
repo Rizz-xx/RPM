@@ -15,6 +15,7 @@ import { UpdateProdukDto } from './dto/update-produk.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
+import { ResponseMessage } from '../common/decorators/response-message.decorator';
 
 @Controller('produk')
 export class ProdukController {
@@ -37,7 +38,7 @@ export class ProdukController {
       }),
 
       limits: {
-        fileSize: 5 * 1024 * 1024, // Maksimal 5 MB
+        fileSize: 5 * 1024 * 1024,
       },
 
       fileFilter: (req, file, callback) => {
@@ -52,6 +53,7 @@ export class ProdukController {
       },
     }),
   )
+  @ResponseMessage('Gambar produk berhasil diunggah')
   uploadFile(
     @UploadedFile()
     file: Express.Multer.File,
@@ -63,21 +65,25 @@ export class ProdukController {
   }
 
   @Post()
+  @ResponseMessage('Produk berhasil dibuat')
   async create(@Body() data: CreateProdukDto) {
     return this.produkService.create(data);
   }
 
   @Get()
+  @ResponseMessage('Data produk berhasil diambil')
   async findAll() {
     return this.produkService.findAll();
   }
 
   @Get(':id')
+  @ResponseMessage('Detail produk berhasil diambil')
   async findOne(@Param('id') id: string) {
     return this.produkService.findOne(Number(id));
   }
 
   @Patch(':id')
+  @ResponseMessage('Produk berhasil diperbarui')
   async update(
     @Param('id') id: string,
     @Body() data: UpdateProdukDto,
@@ -86,6 +92,7 @@ export class ProdukController {
   }
 
   @Delete(':id')
+  @ResponseMessage('Produk berhasil dihapus')
   async remove(@Param('id') id: string) {
     return this.produkService.remove(Number(id));
   }
