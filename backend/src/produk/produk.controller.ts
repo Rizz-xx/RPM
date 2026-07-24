@@ -1,4 +1,14 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
 import { ProdukService } from './produk.service';
 import { CreateProdukDto } from './dto/create-produk.dto';
 import { UpdateProdukDto } from './dto/update-produk.dto';
@@ -15,7 +25,6 @@ export class ProdukController {
     FileInterceptor('file', {
       storage: diskStorage({
         destination: './uploads',
-
         filename: (req, file, callback) => {
           const uniqueName =
             Date.now() +
@@ -26,9 +35,27 @@ export class ProdukController {
           callback(null, uniqueName);
         },
       }),
+
+      limits: {
+        fileSize: 5 * 1024 * 1024, // Maksimal 5 MB
+      },
+
+      fileFilter: (req, file, callback) => {
+        if (!file.originalname.match(/\.(jpg|jpeg|png|webp)$/i)) {
+          return callback(
+            new Error('Hanya file JPG, JPEG, PNG, dan WEBP yang diperbolehkan'),
+            false,
+          );
+        }
+
+        callback(null, true);
+      },
     }),
   )
-  uploadFile(@UploadedFile() file: Express.Multer.File) {
+  uploadFile(
+    @UploadedFile()
+    file: Express.Multer.File,
+  ) {
     return {
       filename: file.filename,
       url: `/uploads/${file.filename}`,
@@ -47,16 +74,19 @@ export class ProdukController {
 
   @Get(':id')
   async findOne(@Param('id') id: string) {
-  return this.produkService.findOne(Number(id));
+    return this.produkService.findOne(Number(id));
   }
 
   @Patch(':id')
-  async update(@Param('id') id: string,@Body() data: UpdateProdukDto,) {
-  return this.produkService.update(Number(id), data);
+  async update(
+    @Param('id') id: string,
+    @Body() data: UpdateProdukDto,
+  ) {
+    return this.produkService.update(Number(id), data);
   }
 
   @Delete(':id')
   async remove(@Param('id') id: string) {
-  return this.produkService.remove(Number(id));
+    return this.produkService.remove(Number(id));
   }
 }
