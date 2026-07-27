@@ -24,23 +24,29 @@ export class ProgramsService {
 }
 
   async update(id: number, data: UpdateProgramDto) {
-    return this.prisma.programs.update({
-      where: {
-        id,
-      },
-      data: {
-        title: data.title,
-        description: data.description,
-        start_date: data.start_date
-          ? new Date(data.start_date)
-          : undefined,
-        end_date: data.end_date
-          ? new Date(data.end_date)
-          : undefined,
-        price: data.price,
-      },
-    });
+  const program = await this.prisma.programs.findUnique({
+    where: { id },
+  });
+
+  if (!program) {
+    throw new NotFoundException(`Program dengan ID ${id} tidak ditemukan`);
   }
+
+  return this.prisma.programs.update({
+    where: { id },
+    data: {
+      title: data.title,
+      description: data.description,
+      start_date: data.start_date
+        ? new Date(data.start_date)
+        : undefined,
+      end_date: data.end_date
+        ? new Date(data.end_date)
+        : undefined,
+      price: data.price,
+    },
+  });
+}
 
   async remove(id: number) {
   const program = await this.prisma.programs.findUnique({
@@ -59,7 +65,7 @@ export class ProgramsService {
   async findAll() {
     return this.prisma.programs.findMany({
       orderBy: {
-        id: 'desc',
+        created_at: 'desc',
       },
     });
   }

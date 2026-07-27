@@ -3,6 +3,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  Min,
 } from 'class-validator';
 
 export class CreateProgramDto {
@@ -23,5 +24,6 @@ export class CreateProgramDto {
 
   @IsOptional()
   @IsNumber()
+  @Min(0)
   price?: number;
 }
