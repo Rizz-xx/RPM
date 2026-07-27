@@ -4,28 +4,32 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
-import { ProdukService } from './produk.service';
-import { CreateProdukDto } from './dto/create-produk.dto';
-import { UpdateProdukDto } from './dto/update-produk.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
+
+import { ProdukService } from './produk.service';
+import { CreateProdukDto } from './dto/create-produk.dto';
+import { UpdateProdukDto } from './dto/update-produk.dto';
 import { ResponseMessage } from '../common/decorators/response-message.decorator';
 
 @Controller('produk')
 export class ProdukController {
-  constructor(private readonly produkService: ProdukService) {}
+  constructor(
+    private readonly produkService: ProdukService,
+  ) {}
 
   @Post('upload')
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
-        destination: './uploads',
+        destination: './uploads/produk',
         filename: (req, file, callback) => {
           const uniqueName =
             Date.now() +
@@ -36,15 +40,15 @@ export class ProdukController {
           callback(null, uniqueName);
         },
       }),
-
       limits: {
         fileSize: 5 * 1024 * 1024,
       },
-
       fileFilter: (req, file, callback) => {
         if (!file.originalname.match(/\.(jpg|jpeg|png|webp)$/i)) {
           return callback(
-            new Error('Hanya file JPG, JPEG, PNG, dan WEBP yang diperbolehkan'),
+            new Error(
+              'Hanya file JPG, JPEG, PNG, dan WEBP yang diperbolehkan',
+            ),
             false,
           );
         }
@@ -55,45 +59,53 @@ export class ProdukController {
   )
   @ResponseMessage('Gambar produk berhasil diunggah')
   uploadFile(
-    @UploadedFile()
-    file: Express.Multer.File,
+    @UploadedFile() file: Express.Multer.File,
   ) {
     return {
       filename: file.filename,
-      url: `/uploads/${file.filename}`,
+      url: `/uploads/produk/${file.filename}`,
     };
-  }
-
-  @Post()
-  @ResponseMessage('Produk berhasil dibuat')
-  async create(@Body() data: CreateProdukDto) {
-    return this.produkService.create(data);
   }
 
   @Get()
   @ResponseMessage('Data produk berhasil diambil')
-  async findAll() {
+  findAll() {
     return this.produkService.findAll();
   }
 
   @Get(':id')
   @ResponseMessage('Detail produk berhasil diambil')
-  async findOne(@Param('id') id: string) {
-    return this.produkService.findOne(Number(id));
+  findOne(
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.produkService.findOne(id);
+  }
+
+  @Post()
+  @ResponseMessage('Produk berhasil dibuat')
+  create(
+    @Body() createProdukDto: CreateProdukDto,
+  ) {
+    return this.produkService.create(createProdukDto);
   }
 
   @Patch(':id')
   @ResponseMessage('Produk berhasil diperbarui')
-  async update(
-    @Param('id') id: string,
-    @Body() data: UpdateProdukDto,
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateProdukDto: UpdateProdukDto,
   ) {
-    return this.produkService.update(Number(id), data);
+    return this.produkService.update(
+      id,
+      updateProdukDto,
+    );
   }
 
   @Delete(':id')
   @ResponseMessage('Produk berhasil dihapus')
-  async remove(@Param('id') id: string) {
-    return this.produkService.remove(Number(id));
+  remove(
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.produkService.remove(id);
   }
 }

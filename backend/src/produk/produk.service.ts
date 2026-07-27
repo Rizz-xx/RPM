@@ -9,117 +9,137 @@ import { join } from 'path';
 export class ProdukService {
   constructor(private prisma: PrismaService) {}
 
-  async create(data: CreateProdukDto) {
+  private buildImageUrl(filename: string | null) {
+    if (!filename) {
+      return null;
+    }
+
+    const baseUrl =
+      process.env.APP_URL || 'http://localhost:3000';
+
+    return `${baseUrl}/uploads/produk/${filename}`;
+  }
+
+  async create(createProdukDto: CreateProdukDto) {
     return this.prisma.produk.create({
       data: {
-        name: data.name,
-        description: data.description,
-        price: data.price,
-        image: data.image,
+        name: createProdukDto.name,
+        description: createProdukDto.description,
+        price: createProdukDto.price,
+        image: createProdukDto.image,
       },
     });
   }
 
   async findAll() {
-  const produk = await this.prisma.produk.findMany({
-    orderBy: {
-      id: 'desc',
-    },
-  });
+    const produk = await this.prisma.produk.findMany({
+      orderBy: {
+        created_at: 'desc',
+      },
+    });
 
-  return produk.map((item) => ({
-    ...item,
-    image_url: item.image
-      ? `http://localhost:3000/uploads/${item.image}`
-      : null,
-  }));
-}
+    return produk.map((item) => ({
+      ...item,
+      image_url: this.buildImageUrl(item.image),
+    }));
+  }
 
   async findOne(id: number) {
-  const produk = await this.prisma.produk.findUnique({
-    where: {
-      id,
-    },
-  });
+    const produk = await this.prisma.produk.findUnique({
+      where: {
+        id,
+      },
+    });
 
-  if (!produk) {
-    throw new NotFoundException('Produk tidak ditemukan');
-  }
-
-  return {
-  ...produk,
-  image_url: produk.image
-    ? `http://localhost:3000/uploads/${produk.image}`
-    : null,
-  };
-  }
-
-  async update(id: number, data: UpdateProdukDto) {
-  const produk = await this.prisma.produk.findUnique({
-    where: {
-      id,
-    },
-  });
-
-  if (!produk) {
-    throw new NotFoundException('Produk tidak ditemukan');
-  }
-
-  if (data.image && produk.image && data.image !== produk.image) {
-    try {
-      await unlink(
-        join(process.cwd(), 'uploads', produk.image),
-      );
-    } catch (error) {
-         console.log(
-            'Gagal menghapus gambar lama:',
-            error instanceof Error ? error.message : error,
-          );
-        }
-  }
-
-  return this.prisma.produk.update({
-    where: {
-      id,
-    },
-    data: {
-      name: data.name,
-      description: data.description,
-      price: data.price,
-      image: data.image,
-    },
-  });
-}
-
-  async remove(id: number) {
-  const produk = await this.prisma.produk.findUnique({
-    where: {
-      id,
-    },
-  });
-
-  if (!produk) {
-    throw new NotFoundException('Produk tidak ditemukan');
-  }
-
-  // Hapus file gambar jika produk memiliki gambar
-  if (produk.image) {
-    try {
-      await unlink(
-        join(process.cwd(), 'uploads', produk.image),
-      );
-    } catch (error) {
-      console.log(
-        'Gagal menghapus gambar:',
-        error instanceof Error ? error.message : error,
+    if (!produk) {
+      throw new NotFoundException(
+        `Produk dengan ID ${id} tidak ditemukan`,
       );
     }
+
+    return {
+      ...produk,
+      image_url: this.buildImageUrl(produk.image),
+    };
   }
 
-  return this.prisma.produk.delete({
-    where: {
-      id,
-    },
-  });
+  async update(
+    id: number,
+    updateProdukDto: UpdateProdukDto,
+  ) {
+    const produk = await this.prisma.produk.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if (!produk) {
+      throw new NotFoundException(
+        `Produk dengan ID ${id} tidak ditemukan`,
+      );
+    }
+
+    if (
+      updateProdukDto.image &&
+      produk.image &&
+      produk.image.trim() !== '' &&
+      updateProdukDto.image !== produk.image
+    ) {
+      try {
+        await unlink(
+          join(process.cwd(), 'uploads', 'produk', produk.image),
+        );
+      } catch (error) {
+        console.log(
+          'Gagal menghapus gambar lama:',
+          error instanceof Error ? error.message : error,
+        );
+      }
+    }
+
+    return this.prisma.produk.update({
+      where: {
+        id,
+      },
+      data: {
+        name: updateProdukDto.name,
+        description: updateProdukDto.description,
+        price: updateProdukDto.price,
+        image: updateProdukDto.image,
+      },
+    });
+  }
+
+  async remove(id: number) {
+    const produk = await this.prisma.produk.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if (!produk) {
+      throw new NotFoundException(
+        `Produk dengan ID ${id} tidak ditemukan`,
+      );
+    }
+
+    if (produk.image && produk.image.trim() !== '') {
+      try {
+        await unlink(
+          join(process.cwd(), 'uploads', 'produk', produk.image),
+        );
+      } catch (error) {
+        console.log(
+          'Gagal menghapus gambar:',
+          error instanceof Error ? error.message : error,
+        );
+      }
+    }
+
+    return this.prisma.produk.delete({
+      where: {
+        id,
+      },
+    });
   }
 }
