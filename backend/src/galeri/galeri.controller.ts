@@ -7,7 +7,9 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
   UploadedFile,
+  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -17,9 +19,16 @@ import { extname } from 'path';
 import { GaleriService } from './galeri.service';
 import { CreateGaleriDto } from './dto/create-galeri.dto';
 import { UpdateGaleriDto } from './dto/update-galeri.dto';
+
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 import { ResponseMessage } from '../common/decorators/response-message.decorator';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../common/guards/roles.guards';
+import { Roles } from '../common/decorators/roles.decorator';
 
 @Controller('galeri')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('admin')
 export class GaleriController {
   constructor(
     private readonly galeriService: GaleriService,
@@ -76,7 +85,7 @@ export class GaleriController {
 
   @Post()
   @ResponseMessage('Data galeri berhasil ditambahkan')
-  async create(
+  create(
     @Body() createGaleriDto: CreateGaleriDto,
   ) {
     return this.galeriService.create(
@@ -86,13 +95,15 @@ export class GaleriController {
 
   @Get()
   @ResponseMessage('Data galeri berhasil diambil')
-  async findAll() {
-    return this.galeriService.findAll();
+  findAll(
+    @Query() query: PaginationQueryDto,
+  ) {
+    return this.galeriService.findAll(query);
   }
 
   @Get(':id')
   @ResponseMessage('Detail galeri berhasil diambil')
-  async findOne(
+  findOne(
     @Param('id', ParseIntPipe) id: number,
   ) {
     return this.galeriService.findOne(id);
@@ -100,7 +111,7 @@ export class GaleriController {
 
   @Patch(':id')
   @ResponseMessage('Data galeri berhasil diperbarui')
-  async update(
+  update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateGaleriDto: UpdateGaleriDto,
   ) {
@@ -112,7 +123,7 @@ export class GaleriController {
 
   @Delete(':id')
   @ResponseMessage('Data galeri berhasil dihapus')
-  async remove(
+  remove(
     @Param('id', ParseIntPipe) id: number,
   ) {
     return this.galeriService.remove(id);

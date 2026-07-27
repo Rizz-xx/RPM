@@ -10,6 +10,7 @@ import { ProgramsModule } from './programs/programs.module';
 import { PesertaModule } from './peserta/peserta.module';
 import { ProdukModule } from './produk/produk.module';
 import { GaleriModule } from './galeri/galeri.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 
 console.log(join(__dirname, '..', '..', 'uploads'));
 
@@ -31,6 +32,7 @@ console.log(join(__dirname, '..', '..', 'uploads'));
     PesertaModule,
     ProdukModule,
     GaleriModule,
+    DashboardModule,
   ],
   controllers: [AppController],
 })

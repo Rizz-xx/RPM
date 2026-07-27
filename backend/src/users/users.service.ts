@@ -6,6 +6,9 @@ import {
 import * as bcrypt from 'bcrypt';
 
 import { PrismaService } from '../prisma/prisma.service';
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
+import { buildQueryOptions } from '../common/helpers/pagination.helper';
+
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 
@@ -13,16 +16,67 @@ import { UpdateUserDto } from './dto/update-user.dto';
 export class UsersService {
   constructor(private prisma: PrismaService) {}
 
-  async findAll() {
-    return this.prisma.users.findMany({
-      select: {
-        id: true,
-        username: true,
-        name: true,
-        role: true,
-        created_at: true,
+  async findAll(query: PaginationQueryDto) {
+    const {
+      skip,
+      take,
+      page,
+      limit,
+      orderBy,
+    } = buildQueryOptions(query, [
+      'id',
+      'username',
+      'name',
+      'role',
+      'created_at',
+    ]);
+
+    const where = query.search
+      ? {
+          OR: [
+            {
+              username: {
+                contains: query.search,
+              },
+            },
+            {
+              name: {
+                contains: query.search,
+              },
+            },
+          ],
+        }
+      : {};
+
+    const [users, total] = await Promise.all([
+      this.prisma.users.findMany({
+        where,
+        orderBy,
+        skip,
+        take,
+        select: {
+          id: true,
+          username: true,
+          name: true,
+          role: true,
+          created_at: true,
+        },
+      }),
+
+      this.prisma.users.count({
+        where,
+      }),
+    ]);
+
+    return {
+      data: users,
+      meta: {
+        page,
+        limit,
+        total,
+        total_pages: Math.ceil(total / limit),
       },
-    });
+    };
   }
 
   async findOne(id: number) {
@@ -80,7 +134,10 @@ export class UsersService {
       throw new NotFoundException(`User dengan ID ${id} tidak ditemukan`);
     }
 
-    if (updateUserDto.username && updateUserDto.username !== user.username) {
+    if (
+      updateUserDto.username &&
+      updateUserDto.username !== user.username
+    ) {
       const existingUser = await this.prisma.users.findUnique({
         where: {
           username: updateUserDto.username,
@@ -95,7 +152,10 @@ export class UsersService {
     const data: any = { ...updateUserDto };
 
     if (updateUserDto.password) {
-      data.password_hash = await bcrypt.hash(updateUserDto.password, 10);
+      data.password_hash = await bcrypt.hash(
+        updateUserDto.password,
+        10,
+      );
       delete data.password;
     }
 

@@ -1,9 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateProdukDto } from './dto/create-produk.dto';
-import { UpdateProdukDto } from './dto/update-produk.dto';
 import { unlink } from 'fs/promises';
 import { join } from 'path';
+
+import { PrismaService } from '../prisma/prisma.service';
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
+import { buildQueryOptions } from '../common/helpers/pagination.helper';
+
+import { CreateProdukDto } from './dto/create-produk.dto';
+import { UpdateProdukDto } from './dto/update-produk.dto';
 
 @Injectable()
 export class ProdukService {
@@ -20,28 +24,62 @@ export class ProdukService {
     return `${baseUrl}/uploads/produk/${filename}`;
   }
 
-  async create(createProdukDto: CreateProdukDto) {
-    return this.prisma.produk.create({
-      data: {
-        name: createProdukDto.name,
-        description: createProdukDto.description,
-        price: createProdukDto.price,
-        image: createProdukDto.image,
-      },
-    });
-  }
+  async findAll(query: PaginationQueryDto) {
+    const {
+      skip,
+      take,
+      page,
+      limit,
+      orderBy,
+    } = buildQueryOptions(query, [
+      'id',
+      'name',
+      'price',
+      'created_at',
+    ]);
 
-  async findAll() {
-    const produk = await this.prisma.produk.findMany({
-      orderBy: {
-        created_at: 'desc',
-      },
-    });
+    const where = query.search
+      ? {
+          OR: [
+            {
+              name: {
+                contains: query.search,
+              },
+            },
+            {
+              description: {
+                contains: query.search,
+              },
+            },
+          ],
+        }
+      : {};
 
-    return produk.map((item) => ({
-      ...item,
-      image_url: this.buildImageUrl(item.image),
-    }));
+    const [produk, total] = await Promise.all([
+      this.prisma.produk.findMany({
+        where,
+        orderBy,
+        skip,
+        take,
+      }),
+
+      this.prisma.produk.count({
+        where,
+      }),
+    ]);
+
+    return {
+      data: produk.map((item) => ({
+        ...item,
+        image_url: this.buildImageUrl(item.image),
+      })),
+      meta: {
+        page,
+        limit,
+        total,
+        total_pages: Math.ceil(total / limit),
+      },
+    };
   }
 
   async findOne(id: number) {
@@ -61,6 +99,17 @@ export class ProdukService {
       ...produk,
       image_url: this.buildImageUrl(produk.image),
     };
+  }
+
+  async create(createProdukDto: CreateProdukDto) {
+    return this.prisma.produk.create({
+      data: {
+        name: createProdukDto.name,
+        description: createProdukDto.description,
+        price: createProdukDto.price,
+        image: createProdukDto.image,
+      },
+    });
   }
 
   async update(
@@ -87,7 +136,12 @@ export class ProdukService {
     ) {
       try {
         await unlink(
-          join(process.cwd(), 'uploads', 'produk', produk.image),
+          join(
+            process.cwd(),
+            'uploads',
+            'produk',
+            produk.image,
+          ),
         );
       } catch (error) {
         console.log(
@@ -126,7 +180,12 @@ export class ProdukService {
     if (produk.image && produk.image.trim() !== '') {
       try {
         await unlink(
-          join(process.cwd(), 'uploads', 'produk', produk.image),
+          join(
+            process.cwd(),
+            'uploads',
+            'produk',
+            produk.image,
+          ),
         );
       } catch (error) {
         console.log(

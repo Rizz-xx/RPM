@@ -7,7 +7,9 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
   UploadedFile,
+  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -17,9 +19,16 @@ import { extname } from 'path';
 import { ProdukService } from './produk.service';
 import { CreateProdukDto } from './dto/create-produk.dto';
 import { UpdateProdukDto } from './dto/update-produk.dto';
+
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 import { ResponseMessage } from '../common/decorators/response-message.decorator';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../common/guards/roles.guards';
+import { Roles } from '../common/decorators/roles.decorator';
 
 @Controller('produk')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('admin')
 export class ProdukController {
   constructor(
     private readonly produkService: ProdukService,
@@ -44,7 +53,9 @@ export class ProdukController {
         fileSize: 5 * 1024 * 1024,
       },
       fileFilter: (req, file, callback) => {
-        if (!file.originalname.match(/\.(jpg|jpeg|png|webp)$/i)) {
+        if (
+          !file.originalname.match(/\.(jpg|jpeg|png|webp)$/i)
+        ) {
           return callback(
             new Error(
               'Hanya file JPG, JPEG, PNG, dan WEBP yang diperbolehkan',
@@ -69,8 +80,10 @@ export class ProdukController {
 
   @Get()
   @ResponseMessage('Data produk berhasil diambil')
-  findAll() {
-    return this.produkService.findAll();
+  findAll(
+    @Query() query: PaginationQueryDto,
+  ) {
+    return this.produkService.findAll(query);
   }
 
   @Get(':id')

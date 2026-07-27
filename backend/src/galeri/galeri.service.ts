@@ -1,21 +1,27 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateGaleriDto } from './dto/create-galeri.dto';
-import { UpdateGaleriDto } from './dto/update-galeri.dto';
 import { unlink } from 'fs/promises';
 import { join } from 'path';
+
+import { Prisma } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
+import { paginate } from '../common/helpers/pagination.helper';
+
+import { CreateGaleriDto } from './dto/create-galeri.dto';
+import { UpdateGaleriDto } from './dto/update-galeri.dto';
 
 @Injectable()
 export class GaleriService {
   constructor(private prisma: PrismaService) {}
 
-  private buildImageUrl(filename: string | null) {
+  private buildImageUrl(filename: string |null) {
     if (!filename) {
       return null;
     }
 
     const baseUrl =
-      process.env.APP_URL || 'http://localhost:3001';
+      process.env.APP_URL || 'http://localhost:3000';
 
     return `${baseUrl}/uploads/galeri/${filename}`;
   }
@@ -30,22 +36,76 @@ export class GaleriService {
     });
   }
 
-  async findAll() {
-    const galeri = await this.prisma.galeri.findMany({
-      orderBy: {
-        created_at: 'desc',
-      },
-    });
+  async findAll(query: PaginationQueryDto) {
+    const { skip, take, page, limit } = paginate(
+      query.page,
+      query.limit,
+    );
 
-    return galeri.map((item) => ({
-      ...item,
-      image_url: this.buildImageUrl(item.filename),
-    }));
+    const where: Prisma.galeriWhereInput = query.search
+      ? {
+          OR: [
+            {
+              title: {
+                contains: query.search,
+              },
+            },
+            {
+              caption: {
+                contains: query.search,
+              },
+            },
+          ],
+        }
+      : {};
+
+    const allowedSort = [
+      'id',
+      'title',
+      'created_at',
+    ];
+
+    const sortBy = allowedSort.includes(query.sortBy ?? '')
+      ? query.sortBy!
+      : 'created_at';
+
+    const sortOrder =
+      query.sortOrder === 'asc' ? 'asc' : 'desc';
+
+    const [galeri, total] = await Promise.all([
+      this.prisma.galeri.findMany({
+        where,
+        skip,
+        take,
+        orderBy: {
+          [sortBy]: sortOrder,
+        } as any,
+      }),
+
+      this.prisma.galeri.count({
+        where,
+      }),
+    ]);
+
+    return {
+      data: galeri.map((item) => ({
+        ...item,
+        image_url: this.buildImageUrl(item.filename),
+      })),
+      meta: {
+        page,
+        limit,
+        total,
+        total_pages: Math.ceil(total / limit),
+      },
+    };
   }
 
   async findOne(id: number) {
     const galeri = await this.prisma.galeri.findUnique({
-      where: { id },
+      where: {
+        id,
+      },
     });
 
     if (!galeri) {
@@ -65,7 +125,9 @@ export class GaleriService {
     updateGaleriDto: UpdateGaleriDto,
   ) {
     const galeri = await this.prisma.galeri.findUnique({
-      where: { id },
+      where: {
+        id,
+      },
     });
 
     if (!galeri) {
@@ -99,7 +161,9 @@ export class GaleriService {
     }
 
     return this.prisma.galeri.update({
-      where: { id },
+      where: {
+        id,
+      },
       data: {
         title: updateGaleriDto.title,
         filename: updateGaleriDto.filename,
@@ -110,7 +174,9 @@ export class GaleriService {
 
   async remove(id: number) {
     const galeri = await this.prisma.galeri.findUnique({
-      where: { id },
+      where: {
+        id,
+      },
     });
 
     if (!galeri) {
@@ -140,7 +206,9 @@ export class GaleriService {
     }
 
     return this.prisma.galeri.delete({
-      where: { id },
+      where: {
+        id,
+      },
     });
   }
 }

@@ -19,7 +19,7 @@ import { UsersModule } from '../users/users.module';
       inject: [ConfigService],
       useFactory: async (configService: ConfigService) => {
         return {
-          secret: configService.get<string>('JWT_SECRET'),
+          secret: configService.get<string>('JWT_SECRET', 'rumah_pelatihan_secret_key'),
           signOptions: {
             expiresIn: (configService.get<string>('JWT_EXPIRES_IN') ||
               '1d') as StringValue,
