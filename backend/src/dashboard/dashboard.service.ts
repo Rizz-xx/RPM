@@ -12,6 +12,7 @@ export class DashboardService {
       totalProduk,
       totalGaleri,
 
+      latestUsers,
       latestPrograms,
       latestProduk,
       latestGaleri,
@@ -24,6 +25,19 @@ export class DashboardService {
 
       this.prisma.galeri.count(),
 
+      this.prisma.users.findMany({
+        orderBy: {
+          created_at: 'desc',
+        },
+        take: 5,
+        select: {
+          id: true,
+          username: true,
+          name: true,
+          role: true,
+          created_at: true,
+        },
+      }),
 
       this.prisma.programs.findMany({
         orderBy: {
@@ -37,7 +51,6 @@ export class DashboardService {
         },
       }),
 
-
       this.prisma.produk.findMany({
         orderBy: {
           created_at: 'desc',
@@ -50,7 +63,6 @@ export class DashboardService {
           created_at: true,
         },
       }),
-
 
       this.prisma.galeri.findMany({
         orderBy: {
@@ -66,10 +78,8 @@ export class DashboardService {
       }),
     ]);
 
-
     const baseUrl =
       process.env.APP_URL || 'http://localhost:3000';
-
 
     return {
       statistics: {
@@ -79,9 +89,9 @@ export class DashboardService {
         total_galeri: totalGaleri,
       },
 
+      latest_users: latestUsers,
 
       latest_programs: latestPrograms,
-
 
       latest_produk: latestProduk.map((item) => ({
         ...item,
@@ -89,7 +99,6 @@ export class DashboardService {
           ? `${baseUrl}/uploads/produk/${item.image}`
           : null,
       })),
-
 
       latest_galeri: latestGaleri.map((item) => ({
         ...item,

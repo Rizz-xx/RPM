@@ -1,6 +1,11 @@
 import 'dotenv/config';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory, Reflector } from '@nestjs/core';
+import {
+  DocumentBuilder,
+  SwaggerModule,
+} from '@nestjs/swagger';
+
 import { AppModule } from './app.module';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
@@ -10,6 +15,11 @@ import * as express from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // ===========================
+  // Global API Prefix
+  // ===========================
+  app.setGlobalPrefix('api');
 
   const reflector = app.get(Reflector);
 
@@ -34,7 +44,38 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  // ===========================
+  // Swagger Configuration
+  // ===========================
+  const config = new DocumentBuilder()
+    .setTitle('Rumah Pelatihan API')
+    .setDescription(
+      'Dokumentasi REST API Website Rumah Pelatihan',
+    )
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+
+  const document = SwaggerModule.createDocument(
+    app,
+    config,
+  );
+
+  SwaggerModule.setup('docs', app, document);
+
+  // ===========================
+
+  const port = process.env.PORT ?? 3000;
+
+  await app.listen(port);
+
+  console.log(
+    `🚀 Server berjalan di http://localhost:${port}`,
+  );
+
+  console.log(
+    `📘 Swagger tersedia di http://localhost:${port}/docs`,
+  );
 }
 
 bootstrap();

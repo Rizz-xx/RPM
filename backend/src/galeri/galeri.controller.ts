@@ -15,6 +15,16 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiConsumes,
+  ApiOperation,
+  ApiParam,
+  ApiQuery,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 
 import { GaleriService } from './galeri.service';
 import { CreateGaleriDto } from './dto/create-galeri.dto';
@@ -26,6 +36,8 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guards';
 import { Roles } from '../common/decorators/roles.decorator';
 
+@ApiTags('Galeri')
+@ApiBearerAuth()
 @Controller('galeri')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('admin')
@@ -35,6 +47,26 @@ export class GaleriController {
   ) {}
 
   @Post('upload')
+  @ApiOperation({
+    summary: 'Upload Foto Galeri',
+    description: 'Mengunggah foto galeri ke server.',
+  })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        file: {
+          type: 'string',
+          format: 'binary',
+        },
+      },
+    },
+  })
+  @ApiResponse({
+    status: 201,
+    description: 'Foto galeri berhasil diunggah.',
+  })
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
@@ -84,6 +116,14 @@ export class GaleriController {
   }
 
   @Post()
+  @ApiOperation({
+    summary: 'Tambah Galeri',
+    description: 'Menambahkan data galeri baru.',
+  })
+  @ApiResponse({
+    status: 201,
+    description: 'Data galeri berhasil ditambahkan.',
+  })
   @ResponseMessage('Data galeri berhasil ditambahkan')
   create(
     @Body() createGaleriDto: CreateGaleriDto,
@@ -94,6 +134,40 @@ export class GaleriController {
   }
 
   @Get()
+  @ApiOperation({
+    summary: 'Daftar Galeri',
+    description:
+      'Mengambil daftar galeri dengan pagination, pencarian, dan sorting.',
+  })
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    example: 1,
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    example: 10,
+  })
+  @ApiQuery({
+    name: 'search',
+    required: false,
+    example: 'Workshop',
+  })
+  @ApiQuery({
+    name: 'sortBy',
+    required: false,
+    example: 'created_at',
+  })
+  @ApiQuery({
+    name: 'sortOrder',
+    required: false,
+    enum: ['asc', 'desc'],
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Data galeri berhasil diambil.',
+  })
   @ResponseMessage('Data galeri berhasil diambil')
   findAll(
     @Query() query: PaginationQueryDto,
@@ -102,6 +176,23 @@ export class GaleriController {
   }
 
   @Get(':id')
+  @ApiOperation({
+    summary: 'Detail Galeri',
+    description:
+      'Mengambil detail galeri berdasarkan ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    example: 1,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Detail galeri berhasil diambil.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Galeri tidak ditemukan.',
+  })
   @ResponseMessage('Detail galeri berhasil diambil')
   findOne(
     @Param('id', ParseIntPipe) id: number,
@@ -110,6 +201,23 @@ export class GaleriController {
   }
 
   @Patch(':id')
+  @ApiOperation({
+    summary: 'Update Galeri',
+    description:
+      'Memperbarui data galeri berdasarkan ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    example: 1,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Data galeri berhasil diperbarui.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Galeri tidak ditemukan.',
+  })
   @ResponseMessage('Data galeri berhasil diperbarui')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -122,6 +230,23 @@ export class GaleriController {
   }
 
   @Delete(':id')
+  @ApiOperation({
+    summary: 'Hapus Galeri',
+    description:
+      'Menghapus data galeri berdasarkan ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    example: 1,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Data galeri berhasil dihapus.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Galeri tidak ditemukan.',
+  })
   @ResponseMessage('Data galeri berhasil dihapus')
   remove(
     @Param('id', ParseIntPipe) id: number,

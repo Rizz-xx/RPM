@@ -18,13 +18,20 @@ export class AuthService {
     const user = await this.usersService.findByUsername(username);
 
     if (!user) {
-      throw new UnauthorizedException('Username atau password salah');
+      throw new UnauthorizedException(
+        'Username atau password salah',
+      );
     }
 
-    const isMatch = await bcrypt.compare(password, user.password_hash);
+    const isMatch = await bcrypt.compare(
+      password,
+      user.password_hash,
+    );
 
     if (!isMatch) {
-      throw new UnauthorizedException('Username atau password salah');
+      throw new UnauthorizedException(
+        'Username atau password salah',
+      );
     }
 
     const payload = {
@@ -34,13 +41,32 @@ export class AuthService {
     };
 
     return {
-      access_token: await this.jwtService.signAsync(payload),
+      access_token: await this.jwtService.signAsync(
+        payload,
+      ),
       user: {
         id: user.id,
         username: user.username,
         name: user.name,
         role: user.role,
       },
+    };
+  }
+
+  async me(currentUser: {
+    id: number;
+    username: string;
+    role: string;
+  }) {
+    const user = await this.usersService.findOne(
+      currentUser.id,
+    );
+
+    return {
+      id: user.id,
+      username: user.username,
+      name: user.name,
+      role: user.role,
     };
   }
 }

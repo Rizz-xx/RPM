@@ -15,6 +15,16 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiConsumes,
+  ApiOperation,
+  ApiParam,
+  ApiQuery,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 
 import { ProdukService } from './produk.service';
 import { CreateProdukDto } from './dto/create-produk.dto';
@@ -26,6 +36,8 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guards';
 import { Roles } from '../common/decorators/roles.decorator';
 
+@ApiTags('Produk')
+@ApiBearerAuth()
 @Controller('produk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('admin')
@@ -35,6 +47,27 @@ export class ProdukController {
   ) {}
 
   @Post('upload')
+  @ApiOperation({
+    summary: 'Upload Gambar Produk',
+    description:
+      'Mengunggah gambar produk ke server.',
+  })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        file: {
+          type: 'string',
+          format: 'binary',
+        },
+      },
+    },
+  })
+  @ApiResponse({
+    status: 201,
+    description: 'Gambar produk berhasil diunggah.',
+  })
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
@@ -79,6 +112,40 @@ export class ProdukController {
   }
 
   @Get()
+  @ApiOperation({
+    summary: 'Daftar Produk',
+    description:
+      'Mengambil daftar produk dengan pagination, pencarian, dan sorting.',
+  })
+  @ApiQuery({
+    name: 'page',
+    required: false,
+    example: 1,
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    example: 10,
+  })
+  @ApiQuery({
+    name: 'search',
+    required: false,
+    example: 'Kopi',
+  })
+  @ApiQuery({
+    name: 'sortBy',
+    required: false,
+    example: 'created_at',
+  })
+  @ApiQuery({
+    name: 'sortOrder',
+    required: false,
+    enum: ['asc', 'desc'],
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Data produk berhasil diambil.',
+  })
   @ResponseMessage('Data produk berhasil diambil')
   findAll(
     @Query() query: PaginationQueryDto,
@@ -87,6 +154,23 @@ export class ProdukController {
   }
 
   @Get(':id')
+  @ApiOperation({
+    summary: 'Detail Produk',
+    description:
+      'Mengambil detail produk berdasarkan ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    example: 1,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Detail produk berhasil diambil.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Produk tidak ditemukan.',
+  })
   @ResponseMessage('Detail produk berhasil diambil')
   findOne(
     @Param('id', ParseIntPipe) id: number,
@@ -95,6 +179,14 @@ export class ProdukController {
   }
 
   @Post()
+  @ApiOperation({
+    summary: 'Tambah Produk',
+    description: 'Menambahkan produk baru.',
+  })
+  @ApiResponse({
+    status: 201,
+    description: 'Produk berhasil dibuat.',
+  })
   @ResponseMessage('Produk berhasil dibuat')
   create(
     @Body() createProdukDto: CreateProdukDto,
@@ -103,6 +195,23 @@ export class ProdukController {
   }
 
   @Patch(':id')
+  @ApiOperation({
+    summary: 'Update Produk',
+    description:
+      'Memperbarui data produk berdasarkan ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    example: 1,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Produk berhasil diperbarui.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Produk tidak ditemukan.',
+  })
   @ResponseMessage('Produk berhasil diperbarui')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -115,6 +224,23 @@ export class ProdukController {
   }
 
   @Delete(':id')
+  @ApiOperation({
+    summary: 'Hapus Produk',
+    description:
+      'Menghapus produk berdasarkan ID.',
+  })
+  @ApiParam({
+    name: 'id',
+    example: 1,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Produk berhasil dihapus.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Produk tidak ditemukan.',
+  })
   @ResponseMessage('Produk berhasil dihapus')
   remove(
     @Param('id', ParseIntPipe) id: number,
