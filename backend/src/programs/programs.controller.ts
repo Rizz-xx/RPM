@@ -30,10 +30,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../common/guards/roles.guards';
 
 @ApiTags('Programs')
-@ApiBearerAuth()
 @Controller('programs')
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('admin')
 export class ProgramsController {
   constructor(
     private readonly programsService: ProgramsService,
@@ -107,6 +104,9 @@ export class ProgramsController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Tambah Program',
     description: 'Menambahkan program baru.',
@@ -123,6 +123,9 @@ export class ProgramsController {
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Update Program',
     description:
@@ -152,6 +155,9 @@ export class ProgramsController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Hapus Program',
     description:

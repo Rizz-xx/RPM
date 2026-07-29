@@ -37,16 +37,16 @@ import { RolesGuard } from '../common/guards/roles.guards';
 import { Roles } from '../common/decorators/roles.decorator';
 
 @ApiTags('Produk')
-@ApiBearerAuth()
 @Controller('produk')
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('admin')
 export class ProdukController {
   constructor(
     private readonly produkService: ProdukService,
   ) {}
 
   @Post('upload')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Upload Gambar Produk',
     description:
@@ -179,6 +179,9 @@ export class ProdukController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Tambah Produk',
     description: 'Menambahkan produk baru.',
@@ -195,6 +198,9 @@ export class ProdukController {
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Update Produk',
     description:
@@ -224,6 +230,9 @@ export class ProdukController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Hapus Produk',
     description:

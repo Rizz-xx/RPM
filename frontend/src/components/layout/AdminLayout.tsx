@@ -1,5 +1,5 @@
 import Sidebar from "./Sidebar";
-import Navbar from "./Navbar";
+import Header from "./Header";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -13,7 +13,7 @@ export default function AdminLayout({
       <Sidebar />
 
       <div className="flex-1">
-        <Navbar />
+        <Header />
 
         <main className="p-6">
           {children}

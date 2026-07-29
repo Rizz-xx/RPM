@@ -4,6 +4,7 @@ import { useState } from "react";
 import { login } from "@/services/auth.service";
 import { useRouter } from "next/navigation";
 import { setToken, setUser } from "@/lib/auth";
+import GuestGuard from "@/components/auth/GuestGuard";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -36,6 +37,7 @@ export default function LoginPage() {
   };
 
   return (
+    <GuestGuard>
     <main className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="bg-white p-8 rounded-lg shadow w-96">
         <h1 className="text-2xl font-bold mb-6 text-center">
@@ -77,5 +79,6 @@ export default function LoginPage() {
         </div>
       </div>
     </main>
+    </GuestGuard>
   );
 }

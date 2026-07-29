@@ -37,16 +37,16 @@ import { RolesGuard } from '../common/guards/roles.guards';
 import { Roles } from '../common/decorators/roles.decorator';
 
 @ApiTags('Galeri')
-@ApiBearerAuth()
 @Controller('galeri')
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('admin')
 export class GaleriController {
   constructor(
     private readonly galeriService: GaleriService,
   ) {}
 
   @Post('upload')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Upload Foto Galeri',
     description: 'Mengunggah foto galeri ke server.',
@@ -116,6 +116,9 @@ export class GaleriController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Tambah Galeri',
     description: 'Menambahkan data galeri baru.',
@@ -201,6 +204,9 @@ export class GaleriController {
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Update Galeri',
     description:
