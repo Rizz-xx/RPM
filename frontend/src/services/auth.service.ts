@@ -9,7 +9,7 @@ export const login = async (
   payload: LoginPayload
 ) => {
   const response = await api.post(
-    "/api/auth/login",
+    "/auth/login",
     payload
   );
 

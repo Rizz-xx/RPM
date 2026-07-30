@@ -16,14 +16,19 @@ export default function AuthGuard({
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
-    const token = getToken();
+    try {
+      const token = getToken();
 
-    if (!token) {
+      if (!token) {
+        router.replace("/login");
+        return;
+      }
+
+      setChecking(false);
+    } catch (error) {
+      console.error("Auth check error:", error);
       router.replace("/login");
-      return;
     }
-
-    setChecking(false);
   }, [router]);
 
   if (checking) {

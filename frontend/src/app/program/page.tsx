@@ -11,7 +11,6 @@ export default async function ProgramPage() {
             <h1 className="heading-1 mb-3">Program Pelatihan</h1>
             <p className="lead">Lihat program pelatihan kami yang dirancang untuk mengembangkan keterampilan dan membuka peluang usaha bagi peserta.</p>
           </div>
-          <a href="/" className="btn-brand">Kembali ke Beranda</a>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">

@@ -16,20 +16,25 @@ export default function GuestGuard({
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
-    const token = getToken();
+    try {
+      const token = getToken();
 
-    if (token) {
-      router.replace("/dashboard");
-      return;
+      if (token) {
+        router.replace("/dashboard");
+        return;
+      }
+
+      setChecking(false);
+    } catch (error) {
+      console.error("Auth check error:", error);
+      setChecking(false);
     }
-
-    setChecking(false);
   }, [router]);
 
   if (checking) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        Memeriksa autentikasi...
+        Loading...
       </div>
     );
   }

@@ -25,7 +25,7 @@ export default function LoginPage() {
 
         console.log("Login berhasil:", response);
 
-        router.push("/dashboard");
+        router.replace("/dashboard");
 
     } catch (error) {
       console.error(error);

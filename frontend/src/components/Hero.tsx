@@ -8,7 +8,7 @@ export default function Hero() {
           <p className="lead mt-6">Kami menampilkan informasi tentang rumah pelatihan, produk unggulan hasil karya peserta, dan dokumentasi kegiatan melalui galeri yang mudah diakses.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/produk" className="btn-brand">Lihat Produk</a>
-            <a href="/galeri" className="text-sm font-semibold text-white/90 underline underline-offset-4">Jelajahi Galeri</a>
+            <a href="/galeri" className="btn-brand">Jelajahi Galeri</a>
           </div>
         </div>
 

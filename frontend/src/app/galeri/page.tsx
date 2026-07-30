@@ -12,7 +12,6 @@ export default async function GaleriPage() {
             <h1 className="heading-1 mb-3">Galeri Dokumentasi</h1>
             <p className="lead">Lihat dokumentasi kegiatan, proses pelatihan, dan hasil karya peserta yang ditampilkan secara visual.</p>
           </div>
-          <a href="/" className="btn-brand">Kembali ke Beranda</a>
         </div>
 
         <div className="mt-12">

@@ -12,7 +12,6 @@ export default async function ProdukPage() {
             <h1 className="heading-1 mb-3">Produk Rumah Pelatihan</h1>
             <p className="lead">Temukan berbagai produk hasil pelatihan yang dikembangkan oleh peserta kami. Setiap produk mencerminkan kualitas dan kreativitas.</p>
           </div>
-          <a href="/" className="btn-brand">Kembali ke Beranda</a>
         </div>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
