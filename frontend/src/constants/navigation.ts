@@ -1,4 +1,4 @@
-import { LayoutDashboard, BookOpen, Package, Image, Users } from "lucide-react";
+import { LayoutDashboard, BookOpen, Package, Image, Users, UserCheck } from "lucide-react";
 
 export const menus = [
   {
@@ -10,6 +10,11 @@ export const menus = [
     title: "Program Pelatihan",
     href: "/dashboard/program",
     icon: BookOpen,
+  },
+  {
+    title: "Peserta",
+    href: "/dashboard/peserta",
+    icon: UserCheck,
   },
   {
     title: "Produk",

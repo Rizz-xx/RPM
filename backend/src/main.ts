@@ -13,11 +13,21 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { join } from 'path';
 import * as express from 'express';
 
+import * as fs from 'fs';
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Auto create upload directories
+  const uploadDirs = ['./uploads/produk', './uploads/galeri'];
+  uploadDirs.forEach((dir) => {
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+  });
+
   app.enableCors({
-    origin: 'http://localhost:3001',
+    origin: true,
     credentials: true,
   });
 
