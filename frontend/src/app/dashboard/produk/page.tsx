@@ -131,7 +131,7 @@ export default function AdminProdukPage() {
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition"
+          className="flex items-center gap-2 rounded-xl bg-[#B52C10] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#91210d] transition"
         >
           <Plus size={18} />
           <span>Tambah Produk</span>
@@ -146,7 +146,7 @@ export default function AdminProdukPage() {
           placeholder="Cari produk..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl border border-slate-300 pl-9 pr-4 py-2 text-sm focus:border-slate-800 focus:outline-none bg-white"
+          className="w-full rounded-xl border border-slate-300 pl-9 pr-4 py-2 text-sm focus:border-[#B52C10] focus:outline-none bg-white"
         />
       </div>
 
@@ -237,7 +237,7 @@ export default function AdminProdukPage() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="Contoh: Kopi Bubuk Arabika 250g"
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#B52C10] focus:outline-none"
                 />
               </div>
 
@@ -248,7 +248,7 @@ export default function AdminProdukPage() {
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Deskripsi singkat produk..."
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#B52C10] focus:outline-none"
                 />
               </div>
 
@@ -259,7 +259,7 @@ export default function AdminProdukPage() {
                   value={formPrice}
                   onChange={(e) => setFormPrice(e.target.value)}
                   placeholder="0"
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#B52C10] focus:outline-none"
                 />
               </div>
 
@@ -287,7 +287,7 @@ export default function AdminProdukPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+                  className="rounded-lg bg-[#B52C10] px-5 py-2 text-sm font-semibold text-white hover:bg-[#91210d] disabled:opacity-50"
                 >
                   {submitting ? "Menyimpan..." : "Simpan"}
                 </button>

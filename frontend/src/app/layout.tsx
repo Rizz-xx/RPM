@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import PublicHeader from "@/components/layout/PublicHeader";
-import Footer from "@/components/layout/Footer";
+import LayoutShell from "@/components/layout/LayoutShell";
 
 const ibmPlex = IBM_Plex_Sans({
   variable: "--font-sans",
@@ -24,13 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${ibmPlex.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <PublicHeader />
-
-        <div className="flex-1">
-          {children}
-        </div>
-
-        <Footer />
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );

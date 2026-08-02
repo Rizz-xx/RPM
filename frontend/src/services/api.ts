@@ -1,7 +1,13 @@
 import axios from "axios";
 import { getToken } from "@/lib/auth";
 
-const apiBase = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:3000";
+const ENV_API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+
+const apiBase =
+  ENV_API_URL ||
+  (typeof window !== "undefined"
+    ? `http://${window.location.hostname}:3001`
+    : "http://localhost:3001");
 
 const api = axios.create({
   baseURL: `${apiBase}/api`,

@@ -128,7 +128,7 @@ export default function AdminPesertaPage() {
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition"
+          className="flex items-center gap-2 rounded-xl bg-[#B52C10] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#91210d] transition"
         >
           <Plus size={18} />
           <span>Tambah Peserta</span>
@@ -143,7 +143,7 @@ export default function AdminPesertaPage() {
           placeholder="Cari nama, email, atau program..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl border border-slate-300 pl-9 pr-4 py-2 text-sm focus:border-slate-800 focus:outline-none bg-white"
+          className="w-full rounded-xl border border-slate-300 pl-9 pr-4 py-2 text-sm focus:border-[#B52C10] focus:outline-none bg-white"
         />
       </div>
 
@@ -229,7 +229,7 @@ export default function AdminPesertaPage() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="Contoh: Budi Santoso"
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#B52C10] focus:outline-none"
                 />
               </div>
 
@@ -240,7 +240,7 @@ export default function AdminPesertaPage() {
                   value={formEmail}
                   onChange={(e) => setFormEmail(e.target.value)}
                   placeholder="budi@example.com"
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#B52C10] focus:outline-none"
                 />
               </div>
 
@@ -251,7 +251,7 @@ export default function AdminPesertaPage() {
                   value={formPhone}
                   onChange={(e) => setFormPhone(e.target.value)}
                   placeholder="081234567890"
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#B52C10] focus:outline-none"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export default function AdminPesertaPage() {
                 <select
                   value={formProgramId || ""}
                   onChange={(e) => setFormProgramId(Number(e.target.value))}
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-[#B52C10] focus:outline-none"
                 >
                   <option value="">-- Pilih Program --</option>
                   {programsList.map((p) => (
@@ -282,7 +282,7 @@ export default function AdminPesertaPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+                  className="rounded-lg bg-[#B52C10] px-5 py-2 text-sm font-semibold text-white hover:bg-[#91210d] disabled:opacity-50"
                 >
                   {submitting ? "Menyimpan..." : "Simpan"}
                 </button>
