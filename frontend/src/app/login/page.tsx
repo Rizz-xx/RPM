@@ -12,49 +12,62 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = async () => {
-    if (!username || !password) {
-      setError("Username dan password wajib diisi.");
+  if (!username || !password) {
+    setError("Username dan password wajib diisi.");
+    return;
+  }
+
+  try {
+    setLoading(true);
+    setError("");
+
+    // auth.service.ts sudah mengembalikan response.data
+    const data = await login({
+      username,
+      password,
+    });
+
+    console.log("Login Response:", data);
+
+    // Jika backend mengembalikan { success, data }
+    const loginData = data.data ?? data;
+
+    if (!loginData?.access_token) {
+      setError(
+        "Terjadi kesalahan pada server. Respons tidak valid, silakan coba lagi."
+      );
       return;
     }
-    try {
-      setLoading(true);
-      setError("");
 
-      const response = await login({ username, password });
+    setToken(loginData.access_token);
+    setUser(loginData.user);
 
-      const data = response?.data;
+    console.log("Token berhasil disimpan");
+    console.log("Redirect ke dashboard");
 
-      if (!data?.access_token) {
-        setError(
-          "Terjadi kesalahan pada server. Respons tidak valid, silakan coba lagi.",
-        );
-        return;
-      }
+    window.location.href = "/dashboard";
+  } catch (err: any) {
+    console.error("Login error:", err);
 
-      setToken(data.access_token);
-      setUser(data.user);
+    const serverMessage =
+      err?.response?.data?.message ||
+      err?.response?.data?.error ||
+      err?.message;
 
-      // Gunakan full page load agar middleware (yang membaca cookie)
-      // selalu melihat token yang baru saja di-set.
-      window.location.href = "/dashboard";
-    } catch (err: any) {
-      console.error("Login error:", err);
-      const serverMessage =
-        err?.response?.data?.message ||
-        err?.response?.data?.error ||
-        err?.message;
-      setError(
-        typeof serverMessage === "string"
-          ? serverMessage
-          : "Username atau password salah. Silakan coba lagi.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+    setError(
+      typeof serverMessage === "string"
+        ? serverMessage
+        : "Username atau password salah. Silakan coba lagi."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") handleLogin();
+    if (e.key === "Enter") {
+      handleLogin();
+    }
   };
 
   return (
@@ -530,6 +543,7 @@ export default function LoginPage() {
             {/* Submit button */}
             <button
               id="btn-login"
+              type="button"
               onClick={handleLogin}
               disabled={loading}
               style={{
