@@ -61,7 +61,7 @@ export default async function Home() {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="section-title mb-3">Program Pelatihan</p>
-              <p className="lead">Lihat program pelatihan kami yang dirancang untuk mengembangkan keterampilan dan membuka peluang usaha bagi peserta.</p>
+              <p className="lead">Lihat program pelatihan kami yang dirancang untuk mengembangkan keterampilan.</p>
             </div>
             <a href="/program" className="btn-brand">Lihat Program</a>
           </div>

@@ -5,7 +5,7 @@ export default function Hero() {
         <div>
           <p className="text-sm uppercase tracking-[0.3em] text-white/80 mb-4">Rumah Pelatihan</p>
           <h2 className="heading-1">Membangun kreatifitas dan produk hasil pelatihan</h2>
-          <p className="lead mt-6">Kami menampilkan informasi tentang rumah pelatihan, produk unggulan hasil karya peserta, dan dokumentasi kegiatan melalui galeri yang mudah diakses.</p>
+          <p className="lead2 mt-6">Kami menampilkan informasi tentang rumah pelatihan, produk unggulan hasil karya peserta, dan dokumentasi kegiatan melalui galeri yang mudah diakses.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/produk" className="btn-brand">Lihat Produk</a>
             <a href="/galeri" className="btn-brand">Jelajahi Galeri</a>
