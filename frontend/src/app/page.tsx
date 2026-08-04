@@ -21,7 +21,7 @@ export default async function Home() {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="section-title mb-3">Produk Unggulan</p>
-              <p className="lead">Produk terbaik dari rumah pelatihan yang menunjukkan kualitas dan kreativitas peserta.</p>
+              <p className="lead">Produk terbaik dari Dani Handmade (Rumah Pelatihan) yang menunjukkan kualitas dan kreativitas peserta.</p>
             </div>
             <a href="/produk" className="btn-brand">Semua Produk</a>
           </div>

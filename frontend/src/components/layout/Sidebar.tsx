@@ -65,7 +65,7 @@ export default function Sidebar() {
           </div>
           <div>
             <p style={{ color: "#fff", fontWeight: 700, fontSize: "0.95rem", lineHeight: 1.3 }}>
-              Rumah Pelatihan
+              Dani Handmade (Rumah Pelatihan)
             </p>
             <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.72rem" }}>
               Panel Administrasi

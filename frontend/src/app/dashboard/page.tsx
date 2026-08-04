@@ -109,10 +109,10 @@ export default function DashboardPage() {
               marginBottom: "0.5rem",
             }}
           >
-            Dashboard Admin RPM
+            Dashboard Admin Dani Handmade (Rumah Pelatihan)
           </h1>
           <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.88rem" }}>
-            Overview data dan aktivitas website Rumah Pelatihan Makassar.
+            Overview data dan aktivitas website Dani Handmade (Rumah Pelatihan).
           </p>
         </div>
       </div>

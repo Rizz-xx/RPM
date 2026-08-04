@@ -3,7 +3,7 @@ export default function Hero() {
     <section className="hero-shadow text-white py-24">
       <div className="site-container grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div>
-          <p className="text-sm uppercase tracking-[0.3em] text-white/80 mb-4">Rumah Pelatihan</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-white/80 mb-4">Dani Handmade (Rumah Pelatihan)</p>
           <h2 className="heading-1">Membangun kreatifitas dan produk hasil pelatihan</h2>
           <p className="lead2 mt-6">Kami menampilkan informasi tentang rumah pelatihan, produk unggulan hasil karya peserta, dan dokumentasi kegiatan melalui galeri yang mudah diakses.</p>
           <div className="mt-8 flex flex-wrap gap-3">

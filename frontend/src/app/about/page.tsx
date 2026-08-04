@@ -7,12 +7,12 @@ export default function About() {
 
         <div className="mx-auto max-w-4xl">
           <h1 className="heading-1 mb-10 text-center">
-            Tentang Rumah Pelatihan
+            Tentang Dani Handmade (Rumah Pelatihan)
           </h1>
 
           <div className="space-y-6 text-slate-600 leading-8">
             <p>
-              Rumah Pelatihan merupakan pusat pengembangan keterampilan yang
+              Dani Handmade (Rumah Pelatihan) merupakan pusat pengembangan keterampilan yang
               berfokus pada peningkatan kompetensi masyarakat melalui berbagai
               program pelatihan, pendampingan, dan pengembangan produk hasil
               karya peserta.
@@ -38,7 +38,7 @@ export default function About() {
 
             <div className="pt-4">
               <h3 className="text-xl font-bold text-slate-800">
-                "Rumah Pelatihan"
+                "Dani Handmade (Rumah Pelatihan) berkomitmen untuk membangun masyarakat yang kreatif, kompeten, dan berdaya saing melalui pendidikan dan pengembangan keterampilan."
               </h3>
 
               <p className="font-semibold text-primary mt-2">

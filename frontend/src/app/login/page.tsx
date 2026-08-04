@@ -144,7 +144,7 @@ export default function LoginPage() {
                 lineHeight: 1.2,
               }}
             >
-              Rumah Pelatihan
+              Dani Handmade (Rumah Pelatihan)
             </p>
             <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.8rem" }}>
               Makassar
@@ -242,7 +242,7 @@ export default function LoginPage() {
           className="relative z-10"
           style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.78rem" }}
         >
-          © 2025 Rumah Pelatihan Makassar. Hak cipta dilindungi.
+          © 2026 Dani Handmade (Rumah Pelatihan). Hak cipta dilindungi.
         </p>
       </div>
 
@@ -274,7 +274,7 @@ export default function LoginPage() {
                 color: "#111827",
               }}
             >
-              Rumah Pelatihan
+              Dani Handmade (Rumah Pelatihan)
             </p>
             <p style={{ fontSize: "0.78rem", color: "#6b7280" }}>Makassar</p>
           </div>

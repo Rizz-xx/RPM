@@ -8,7 +8,7 @@ export default function PublicHeader() {
           <div className="h-12 w-12 rounded-2xl bg-brand flex items-center justify-center text-white font-bold">RP</div>
           <div>
             <Link href="/" className="text-2xl font-bold text-brand">
-              Rumah Pelatihan
+              Dani Handmade (Rumah Pelatihan)
             </Link>
             <p className="text-sm text-slate-500">Platform informasi pelatihan dan produk</p>
           </div>
